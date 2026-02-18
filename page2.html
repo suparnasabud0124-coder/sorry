@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>I’m Sorry 💗</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #ffeef2;
+  padding: 30px;
+}
+
+h1 { font-size: 36px; }
+
+img {
+  border-radius: 18px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+button {
+  padding: 14px 22px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  background: #ffd1dc;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover { background: #ffb6c1; }
+
+/* 💖 floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.9; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>I'm Sorry Ghochu ❤️</h1>
+
+<!-- top gif -->
+<img src="https://media.tenor.com/lSgJHaor3IAAAAAj/bubu-onetwo.gif"
+style="width:70%; max-width:220px;"><br><br>
+
+<p id="text" style="font-size:18px; line-height:1.6;"></p>
+
+<!-- your bottom gif -->
+<img id="finalGif"
+src="https://i.pinimg.com/originals/16/e4/ee/16e4ee1e56b43a8ecf6495ac801a28ea.gif"
+style="display:none; margin:20px auto; width:70%; max-width:220px;">
+
+<button onclick="next()" id="mainBtn">Read More 💌</button>
+
+<script>
+const lines = [
+"I know I hurt you...",
+"Ami bujhte parini re bepar ta...",
+"Ami amar bhul mene nicchi re... 👉👈",
+"Kintu toro ekta bhul ache, tui toh ekbar amake bolte partis...",
+"Amake khoma kore de re ghochaaa...😭",
+"Amar kono intention chilo nah re toke ei time a hurt korar...🫂",
+"Sorry re ghochu babu🫂❤️ "
+];
+
+let i = 0;
+let finished = false;
+
+function next(){
+  if(!finished && i < lines.length){
+    document.getElementById("text").innerHTML += lines[i] + "<br>";
+    i++;
+
+    if(i === lines.length){
+      document.getElementById("finalGif").style.display = "block";
+      document.getElementById("finalGif").scrollIntoView({behavior:"smooth"});
+      document.getElementById("mainBtn").innerText = "Continue 💞";
+      finished = true;
+    }
+
+  } else if(finished) {
+    window.location.href = "page3.html";
+  }
+}
+
+/* 💖 floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const hearts = ["❤️","💗","💖","💘","💝","🫶"];
+  heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 16) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>

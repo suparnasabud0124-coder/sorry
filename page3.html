@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Final Hug 🐻💞</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  text-align:center;
+  font-family: Arial;
+  background:#ffeef2;
+  padding: 20px;
+}
+
+button {
+  padding:14px 22px;
+  font-size:18px;
+  border-radius:12px;
+  border:none;
+  background:#ffd1dc;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#ffb6c1;
+}
+
+img {
+  width:45%;
+  max-width:220px;
+  border-radius:18px;
+  box-shadow:0 0 15px rgba(0,0,0,0.15);
+  margin:10px;
+}
+
+/* 💖 floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.9; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Error Fixed ✅</h1>
+
+<img src="https://i.pinimg.com/originals/94/da/f4/94daf4fcc45a4afb878e1f9379d3b6fc.gif">
+<img src="https://i.pinimg.com/originals/24/0c/93/240c9373c332efbe2b25813e212767de.gif">
+
+<p style="font-size:18px; line-height:1.6;">
+I’m really really sorry babah 😘❤️<br>
+Ami porer bar theke kheyal rakhbo re...<br>
+Please accept my love ♾️
+</p>
+
+<button onclick="alert('Hug accepted 🫂❤️')">
+Forgive & Hug
+</button>
+
+<script>
+/* 💖 floating hearts generator */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const hearts = ["❤️","💗","💖","💘","💝","🫶"];
+  heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 16) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
